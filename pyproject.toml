@@ -1,0 +1,41 @@
+[build-system]
+requires = [
+    "wheel",
+    "setuptools >= 64"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floodfitpy"
+authors = [{name = "Julien Lerat, CSIRO Environment", email="julien.lerat@csiro.au"}]
+description = "Flood frequency analysis in python"
+readme = "README.md"
+license = {file = "LICENSE"}
+keywords = ["flood frequency analysis", "flood", "hydrology"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Hydrology"
+]    
+requires-python = ">= 3.8"
+dependencies = [
+    "numpy >= 1.26.4",
+    "scipy >= 1.13.0",
+    "pandas >= 2.0.0"
+]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/jlerat/floodfitpy"
+Repository = "https://github.com/jlerat/floodfitpy"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.dynamic]
+version = {attr = "floodfit.__version__"}
+
+[tool.isort]
+profile = "black"
